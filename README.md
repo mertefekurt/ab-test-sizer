@@ -1,40 +1,35 @@
 # Ab Test Sizer
 
-Audit experiment plans for underpowered A/B tests and weak guardrails. This repo keeps the work close to the terminal: clear input, predictable output, and no service to babysit.
+![Ab Test Sizer cover](assets/readme-cover.svg)
 
-<img src="assets/readme-cover.svg" alt="Ab Test Sizer cover" width="100%" />
+Ab Test Sizer is meant for quick pull-request checks around experiment planning. It favors explicit rules over a bulky dashboard.
 
-## Review checklist
-
-- [ ] traffic looks too small for an experiment (`tiny-traffic`, high)
-- [ ] guardrail metrics are missing (`missing-guardrail`, medium)
-- [ ] experiment duration is unknown (`unknown-runtime`, low)
-
-## Command path
-
-```bash
-git clone https://github.com/mertefekurt/ab-test-sizer.git
-cd ab-test-sizer
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[dev]"
-ab-test-sizer examples/sample.txt
-ab-test-sizer examples/sample.txt --json
-```
-
-## Fixture worth keeping
-
-```text
-traffic 100 baseline 5% mde 1% guardrail none runtime unknown
-```
-
-## Files I look at first
+## Repo landmarks
 
 ```text
 .github/        CI workflow
 examples/       sample inputs
 src/            package source
 tests/          test coverage
-.gitignore      project file
-pyproject.toml  package metadata
+```
+
+## What gets flagged
+
+| Signal | Level | What it flags | Fix direction |
+| --- | --- | --- | --- |
+| `tiny-traffic` | high | traffic looks too small for an experiment | Estimate sample size before launch. |
+| `missing-guardrail` | medium | guardrail metrics are missing | Add latency, cost, safety, or churn guardrails. |
+| `unknown-runtime` | low | experiment duration is unknown | Declare planned runtime and stopping rule. |
+
+## Policy flow
+
+![Workflow diagram](assets/readme-diagram.svg)
+
+## Try the fixture
+
+```bash
+git clone https://github.com/mertefekurt/ab-test-sizer.git
+cd ab-test-sizer
+python -m pip install -e ".[dev]"
+ab-test-sizer examples/sample.txt
 ```
