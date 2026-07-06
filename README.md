@@ -1,16 +1,27 @@
-# ab-test-sizer
+<img src="assets/readme-cover.svg" alt="Ab Test Sizer cover" width="100%" />
 
-**Checklist.** Audit experiment plans for underpowered A/B tests and weak guardrails.
+# Ab Test Sizer
 
-## Before You Run
+Audit experiment plans for underpowered A/B tests and weak guardrails.
 
-Prompt and product experiments are often launched without enough traffic or guardrails. This CLI checks experiment plans for obvious issues.
+![stack](https://img.shields.io/badge/stack-Python-dc2626?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-7c3aed?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-0891b2?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-b45309?style=flat-square)
 
-## Run
+## Workflow
 
-`ab-test-sizer` accepts A/B test plan text or experiment config in text, JSON, JSONL, or CSV form.
+1. Collect the review notes or exported records.
+2. Run `ab-test-sizer` against the file.
+3. Read the findings in Markdown, or switch to JSON for automation.
+4. Fail CI only at the severity level you care about.
 
-## Review
+## Checks
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `tiny-traffic` | high | traffic looks too small for an experiment |
+| `missing-guardrail` | medium | guardrail metrics are missing |
+| `unknown-runtime` | low | experiment duration is unknown |
+
+## Command line
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -18,30 +29,19 @@ ab-test-sizer examples/sample.txt
 ab-test-sizer examples/sample.txt --json --fail-on medium
 ```
 
-## Automate
-
-| Rule | Severity | Meaning |
-|---|---:|---|
-| `tiny-traffic` | high | traffic looks too small for an experiment |
-| `missing-guardrail` | medium | guardrail metrics are missing |
-| `unknown-runtime` | low | experiment duration is unknown |
-
-## Trust Boundaries
-
-```bash
-ruff check .
-pytest
-python -m ab_test_sizer --help
-```
-
-License: MIT
-
-### Example Input
+## Sample risky input
 
 ```text
 traffic 100 baseline 5% mde 1% guardrail none runtime unknown
 ```
 
-### Architecture
+## Project shape
 
-`cli.py` reads files, `core.py` evaluates records, and `rules.py` keeps the ab-test-sizer policy surface explicit.
+```text
+.github/        CI workflow
+examples/       sample inputs
+src/            package source
+tests/          test coverage
+.gitignore      project file
+pyproject.toml  package metadata
+```
