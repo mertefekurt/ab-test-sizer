@@ -1,41 +1,34 @@
-<img src="assets/readme-cover.svg" alt="Ab Test Sizer cover" width="100%" />
-
 # Ab Test Sizer
 
-Audit experiment plans for underpowered A/B tests and weak guardrails.
+Audit experiment plans for underpowered A/B tests and weak guardrails. This repo keeps the work close to the terminal: clear input, predictable output, and no service to babysit.
 
-![stack](https://img.shields.io/badge/stack-Python-dc2626?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-7c3aed?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-0891b2?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-b45309?style=flat-square)
+<img src="assets/readme-cover.svg" alt="Ab Test Sizer cover" width="100%" />
 
-## Workflow
+## Review checklist
 
-1. Collect the review notes or exported records.
-2. Run `ab-test-sizer` against the file.
-3. Read the findings in Markdown, or switch to JSON for automation.
-4. Fail CI only at the severity level you care about.
+- [ ] traffic looks too small for an experiment (`tiny-traffic`, high)
+- [ ] guardrail metrics are missing (`missing-guardrail`, medium)
+- [ ] experiment duration is unknown (`unknown-runtime`, low)
 
-## Checks
-
-| Rule | Severity | What it catches |
-| --- | --- | --- |
-| `tiny-traffic` | high | traffic looks too small for an experiment |
-| `missing-guardrail` | medium | guardrail metrics are missing |
-| `unknown-runtime` | low | experiment duration is unknown |
-
-## Command line
+## Command path
 
 ```bash
+git clone https://github.com/mertefekurt/ab-test-sizer.git
+cd ab-test-sizer
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ".[dev]"
 ab-test-sizer examples/sample.txt
-ab-test-sizer examples/sample.txt --json --fail-on medium
+ab-test-sizer examples/sample.txt --json
 ```
 
-## Sample risky input
+## Fixture worth keeping
 
 ```text
 traffic 100 baseline 5% mde 1% guardrail none runtime unknown
 ```
 
-## Project shape
+## Files I look at first
 
 ```text
 .github/        CI workflow
